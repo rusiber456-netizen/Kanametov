@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>Панель администратора — Детский сад «Радость»</title>
+    <style>
+        /* ========== ЕДИНЫЕ СТИЛИ ДЛЯ ВСЕГО САЙТА ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Open Sans', 'Segoe UI', Roboto, sans-serif;
+        }
+
+        :root {
+            --primary-blue: #6EC1E4;
+            --primary-yellow: #FFE5B4;
+            --primary-green: #C8E6C9;
+            --primary-orange: #FFB74D;
+            --primary-red: #FF8A80;
+            --primary-purple: #B39DDB;
+            --text-dark: #37474F;
+            --text-light: #FFFFFF;
+            --bg-light: #F8F9FA;
+            --shadow: 0 4px 12px rgba(0,0,0,0.08);
+            --border-radius: 16px;
+            --btn-height: 48px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --error-color: #FF6B6B;
+            --success-color: #51CF66;
+            --warning-color: #FFB74D;
+            --status-new: #6EC1E4;
+            --status-resolved: #51CF66;
+            --status-rejected: #FF8A80;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', 'Segoe UI', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+
+        h1 { font-size: 2rem; }
+        h2 { font-size: 1.75rem; }
+        h3 { font-size: 1.5rem; }
+        h4 { font-size: 1.25rem; }
+
+        p {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-blue);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary-orange);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: var(--btn-height);
+            padding: 0 24px;
+            border-radius: 40px;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            background-color: var(--primary-blue);
+            color: white;
+            box-shadow: 0 2px 8px rgba(110, 193, 228, 0.3);
+            letter-spacing: 0.3px;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-orange);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(255, 180, 77, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            box-shadow: 0 2px 8px rgba(81, 207, 102, 0.3);
+        }
+
+        .btn-success:hover {
+            background-color: #40C057;
+        }
+
+        .btn-warning {
+            background-color: var(--warning-color);
+            box-shadow: 0 2px 8px rgba(255, 180, 77, 0.3);
+        }
+
+        .btn-warning:hover {
+            background-color: #FFA94D;
+        }
+
+        .btn-danger {
+            background-color: var(--error-color);
+            box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-danger:hover {
+            background-color: #FF5252;
+        }
+
+        .btn-small {
+            height: 36px;
+            padding: 0 16px;
+            font-size: 0.9rem;
+        }
+
+        .header {
+            background: white;
+            box-shadow: var(--shadow);
+            padding: 0.8rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            height: 48px;
+            width: auto;
+            transition: var(--transition);
+        }
+
+        .logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .logo span {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-greeting {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .admin-badge {
+            background: var(--primary-purple);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+        }
+
+        .burger span {
+            width: 30px;
+            height: 3px;
+            background: var(--primary-blue);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .vertical-menu {
+            position: fixed;
+            top: 0;
+            left: -280px;
+            width: 260px;
+            height: 100vh;
+            background: white;
+            box-shadow: 2px 0 20px rgba(0,0,0,0.1);
+            padding: 2rem 1.5rem;
+            transition: left 0.3s ease;
+            z-index: 999;
+            overflow-y: auto;
+        }
+
+        .vertical-menu.active {
+            left: 0;
+        }
+
+        .close-menu {
+            font-size: 2rem;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        .vertical-menu ul {
+            list-style: none;
+            margin-top: 40px;
+        }
+
+        .vertical-menu li {
+            margin-bottom: 20px;
+        }
+
+        .vertical-menu a {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            display: block;
+            padding: 10px 16px;
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .vertical-menu a:hover,
+        .vertical-menu a.active {
+            background: var(--primary-yellow);
+            color: var(--text-dark);
+            padding-left: 24px;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 998;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        .footer {
+            background: #2C3E50;
+            color: white;
+            padding: 2.5rem 1.5rem 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer h4 {
+            color: white;
+            margin-bottom: 1.2rem;
+        }
+
+        .footer a {
+            color: #BDC3C7;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer a:hover {
+            color: var(--primary-yellow);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #BDC3C7;
+        }
+
+        .main {
+            flex: 1;
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, var(--primary-purple), #9575CD);
+            color: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .admin-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            background: var(--bg-light);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+        }
+
+        .stat-info h4 {
+            margin-bottom: 0.25rem;
+            color: #7F8C8D;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #E0E7E9;
+            padding-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            border: none;
+            background: transparent;
+            font-weight: 600;
+            color: #7F8C8D;
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary-blue);
+            background: rgba(110, 193, 228, 0.1);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .tab-pane {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        th {
+            text-align: left;
+            padding: 1.2rem 1rem;
+            background: var(--bg-light);
+            font-weight: 700;
+            color: var(--text-dark);
+            border-bottom: 2px solid #E0E7E9;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #E0E7E9;
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(110, 193, 228, 0.05);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .status-new {
+            background: var(--status-new);
+        }
+
+        .status-resolved {
+            background: var(--status-resolved);
+        }
+
+        .status-rejected {
+            background: var(--status-rejected);
+        }
+
+        .categories-container {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .add-category-form {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .add-category-form .form-input {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .categories-list {
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        .category-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: var(--bg-light);
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .category-item:hover {
+            background: rgba(110, 193, 228, 0.1);
+        }
+
+        .category-name {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .category-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .filters-section {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            height: 52px;
+            padding: 0 16px;
+            border: 2px solid #E0E7E9;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: white;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 4px rgba(110, 193, 228, 0.1);
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateX(120%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            max-width: 360px;
+        }
+
+        .notification.active {
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            border-left: 4px solid var(--error-color);
+        }
+
+        .notification.success {
+            border-left: 4px solid var(--success-color);
+        }
+
+        .notification.warning {
+            border-left: 4px solid var(--warning-color);
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            max-width: 400px;
+            width: 90%;
+            transform: scale(0.8);
+            transition: var(--transition);
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .modal-buttons button {
+            flex: 1;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        @media (max-width: 720px) {
+            .header {
+                padding: 0.8rem 1rem;
+            }
+            
+            .logo span {
+                font-size: 1.1rem;
+            }
+            
+            .burger {
+                display: flex;
+            }
+            
+            .user-greeting {
+                display: none;
+            }
+            
+            .admin-badge {
+                display: none;
+            }
+            
+            .admin-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .add-category-form {
+                flex-direction: column;
+            }
+            
+            .category-item {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .modal-buttons {
+                flex-direction: column;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .burger {
+                display: none !important;
+            }
+            
+            .close-menu {
+                display: none;
+            }
+            
+            .vertical-menu {
+                position: sticky;
+                top: 80px;
+                left: 0;
+                width: 260px;
+                height: fit-content;
+                margin-right: 2rem;
+                float: left;
+                box-shadow: none;
+                background: transparent;
+                padding: 0;
+            }
+            
+            .vertical-menu ul {
+                margin-top: 0;
+                background: white;
+                padding: 1.5rem;
+                border-radius: var(--border-radius);
+                box-shadow: var(--shadow);
+            }
+            
+            .overlay {
+                display: none !important;
+            }
+            
+            .main {
+                display: flex;
+                gap: 2rem;
+            }
+            
+            .content {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ======== ШАПКА ======== -->
+    <header class="header">
+        <div class="logo">
+            
+            <span>Детский сад «Радость»</span>
+        </div>
+        
+        <div class="user-info">
+            <span class="admin-badge">👑 Администратор</span>
+            <span class="user-greeting" id="userGreeting">Здравствуйте, Админ</span>
+            <a href="#" class="btn btn-outline btn-small" id="logoutBtn">
+                <span>🚪</span>
+                Выйти
+            </a>
+            <div class="burger" id="burgerBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======== ВЕРТИКАЛЬНОЕ МЕНЮ ======== -->
+    <div class="vertical-menu" id="verticalMenu">
+        <div class="close-menu" id="closeMenu">&times;</div>
+        <ul>
+            <li><a href="index.html">🏠 Главная</a></li>
+            <li><a href="about.html">👶 О нас</a></li>
+            <li><a href="contacts.html">📞 Контакты</a></li>
+            <li><a href="cabinet.html">👤 Личный кабинет</a></li>
+            <li><a href="admin.html" class="active">⚙️ Админ панель</a></li>
+        </ul>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ======== МОДАЛЬНОЕ ОКНО УДАЛЕНИЯ КАТЕГОРИИ ======== -->
+    <div class="modal" id="deleteCategoryModal">
+        <div class="modal-content">
+            <div style="font-size: 3rem; text-align: center; margin-bottom: 1rem;">⚠️</div>
+            <h3 style="text-align: center; margin-bottom: 1rem;">Удаление категории</h3>
+            <p style="text-align: center; margin-bottom: 0.5rem;">Вы уверены, что хотите удалить категорию?</p>
+            <p style="text-align: center; font-weight: 600; color: var(--error-color);" id="deleteCategoryName"></p>
+            <p style="text-align: center; font-size: 0.9rem; color: #7F8C8D; margin-top: 1rem;">
+                Категория не будет удалена, если она используется в заявках
+            </p>
+            <div class="modal-buttons">
+                <button class="btn btn-outline" id="cancelDeleteCategory">Отмена</button>
+                <button class="btn btn-danger" id="confirmDeleteCategory">Удалить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======== УВЕДОМЛЕНИЯ ======== -->
+    <div class="notification" id="notification">
+        <div class="notification-icon" id="notificationIcon">📋</div>
+        <div class="notification-content">
+            <div class="notification-title" id="notificationTitle">Уведомление</div>
+            <div class="notification-message" id="notificationMessage"></div>
+        </div>
+    </div>
+
+    <!-- ======== ОСНОВНОЙ КОНТЕНТ ======== -->
+    <div class="main">
+        <div class="vertical-menu-placeholder"></div>
+        <div class="content">
+            <!-- Шапка админ панели -->
+            <div class="admin-header">
+                <div>
+                    <h2 class="admin-title">⚙️ Панель администратора</h2>
+                    <p>Управление заявками и категориями портала</p>
+                </div>
+                <div style="display: flex; gap: 12px;">
+                    <span style="background: rgba(255,255,255,0.2); padding: 12px 24px; border-radius: 40px;">
+                        📅 Сегодня: <strong id="currentDate"></strong>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Статистика -->
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-info">
+                        <h4>Всего заявок</h4>
+                        <span class="stat-number" id="totalTicketsStat">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🆕</div>
+                    <div class="stat-info">
+                        <h4>Новые</h4>
+                        <span class="stat-number" id="newTicketsStat">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <h4>Решены</h4>
+                        <span class="stat-number" id="resolvedTicketsStat">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">❌</div>
+                    <div class="stat-info">
+                        <h4>Отклонены</h4>
+                        <span class="stat-number" id="rejectedTicketsStat">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏷️</div>
+                    <div class="stat-info">
+                        <h4>Категории</h4>
+                        <span class="stat-number" id="categoriesStat">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h4>Пользователи</h4>
+                        <span class="stat-number" id="usersStat">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Табы -->
+            <div class="admin-tabs">
+                <button class="tab-btn active" data-tab="tickets">
+                    <span>📋</span> Управление заявками
+                </button>
+                <button class="tab-btn" data-tab="categories">
+                    <span>🏷️</span> Управление категориями
+                </button>
+            </div>
+
+            <!-- Вкладка: Управление заявками -->
+            <div class="tab-pane active" id="ticketsTab">
+                <!-- Фильтры -->
+                <div class="filters-section">
+                    <div class="filter-group">
+                        <label class="form-label">Фильтр по статусу</label>
+                        <select id="statusFilter" class="form-select">
+                            <option value="all">Все статусы</option>
+                            <option value="Новая">🆕 Новая</option>
+                            <option value="Решена">✅ Решена</option>
+                            <option value="Отклонена">❌ Отклонена</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="form-label">Фильтр по категории</label>
+                        <select id="categoryFilter" class="form-select">
+                            <option value="all">Все категории</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <button class="btn btn-outline" id="resetFiltersBtn">
+                            <span>🔄</span> Сбросить
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Таблица заявок -->
+                <div class="table-responsive">
+                    <table id="ticketsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Дата</th>
+                                <th>Пользователь</th>
+                                <th>Название</th>
+                                <th>Категория</th>
+                                <th>Статус</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ticketsTableBody">
+                            <!-- Заполняется JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Вкладка: Управление категориями -->
+            <div class="tab-pane" id="categoriesTab">
+                <div class="categories-container">
+                    <h3 style="margin-bottom: 1.5rem;">➕ Добавить новую категорию</h3>
+                    
+                    <div class="add-category-form">
+                        <input type="text" id="newCategoryName" class="form-input" 
+                               placeholder="Введите название категории (например, 'Транспорт')">
+                        <button class="btn" id="addCategoryBtn">
+                            <span>➕</span>
+                            Добавить категорию
+                        </button>
+                    </div>
+                    <div id="categoryFormError" style="color: var(--error-color); margin-bottom: 1rem; display: none;"></div>
+
+                    <h3 style="margin-bottom: 1.5rem; margin-top: 2rem;">📋 Список категорий</h3>
+                    
+                    <div class="categories-list" id="categoriesList">
+                        <!-- Заполняется JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======== ПОДВАЛ ======== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h4>Детский сад «Радость»</h4>
+                <p style="color: #BDC3C7;">Забота, развитие, счастливое детство с 2010 года.</p>
+            </div>
+            <div>
+                <h4>Навигация</h4>
+                <a href="index.html">Главная</a>
+                <a href="about.html">О нас</a>
+                <a href="contacts.html">Контакты</a>
+                <a href="cabinet.html">Личный кабинет</a>
+            </div>
+            <div>
+                <h4>Контакты</h4>
+                <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+                <a href="mailto:info@radost-kids.ru">info@radost-kids.ru</a>
+                <p style="color: #BDC3C7; margin-top: 0.5rem;">г. Москва, ул. Садовая, д. 15</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Детский сад «Радость». Все права защищены.
+        </div>
+    </footer>
+
+    <script>
+        // ========== ИСПРАВЛЕННАЯ ИНИЦИАЛИЗАЦИЯ ХРАНИЛИЩА ==========
+        // НИКОГДА НЕ ПЕРЕЗАПИСЫВАЕТ СУЩЕСТВУЮЩИХ ПОЛЬЗОВАТЕЛЕЙ
+        function initStorage() {
+            // ===== ПОЛЬЗОВАТЕЛИ =====
+            const users = localStorage.getItem('users');
+            
+            if (!users) {
+                // Если пользователей нет - создаем админа
+                const initialUsers = [
+                    {
+                        id: 1,
+                        fullname: 'Администратор Системы',
+                        login: 'admin',
+                        password: 'admin',
+                        email: 'admin@radost-kids.ru',
+                        role: 'admin',
+                        registeredAt: new Date().toISOString()
+                    }
+                ];
+                localStorage.setItem('users', JSON.stringify(initialUsers));
+                console.log('✅ Создан первый пользователь: admin');
+            } else {
+                // Если пользователи есть - проверяем наличие админа
+                const parsedUsers = JSON.parse(users);
+                const adminExists = parsedUsers.some(user => user.role === 'admin');
+                
+                if (!adminExists) {
+                    // Добавляем админа, если его нет
+                    const newAdmin = {
+                        id: parsedUsers.length + 1,
+                        fullname: 'Администратор Системы',
+                        login: 'admin',
+                        password: 'admin',
+                        email: 'admin@radost-kids.ru',
+                        role: 'admin',
+                        registeredAt: new Date().toISOString()
+                    };
+                    parsedUsers.push(newAdmin);
+                    localStorage.setItem('users', JSON.stringify(parsedUsers));
+                    console.log('✅ Добавлен администратор');
+                }
+            }
+
+            // ===== КАТЕГОРИИ =====
+            if (!localStorage.getItem('categories')) {
+                const categories = [
+                    { id: 1, name: 'Питание' },
+                    { id: 2, name: 'Безопасность' },
+                    { id: 3, name: 'Здоровье' },
+                    { id: 4, name: 'Воспитание' },
+                    { id: 5, name: 'Обучение' },
+                    { id: 6, name: 'Ремонт' },
+                    { id: 7, name: 'Другое' }
+                ];
+                localStorage.setItem('categories', JSON.stringify(categories));
+                console.log('✅ Созданы категории');
+            }
+
+            // ===== ЗАЯВКИ =====
+            if (!localStorage.getItem('tickets')) {
+                // Проверяем, есть ли пользователь с id=2
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                const testUser = users.find(u => u.id === 2) || {
+                    id: 2,
+                    fullname: 'Иванова Анна Петровна',
+                    login: 'anna_ivanova',
+                    password: '123456',
+                    email: 'anna@example.ru',
+                    role: 'user',
+                    registeredAt: new Date().toISOString()
+                };
+
+                // Добавляем тестового пользователя, если его нет
+                if (!users.some(u => u.id === 2)) {
+                    users.push(testUser);
+                    localStorage.setItem('users', JSON.stringify(users));
+                }
+
+                const tickets = [
+                    {
+                        id: 1,
+                        userId: 2,
+                        userName: testUser.fullname,
+                        title: 'Ребенок плохо ест в саду',
+                        description: 'Мой сын отказывается есть кашу по утрам. Прошу обратить внимание.',
+                        category: 'Питание',
+                        status: 'Новая',
+                        createdAt: '2025-03-15 10:30',
+                        updatedAt: '2025-03-15 10:30'
+                    },
+                    {
+                        id: 2,
+                        userId: 2,
+                        userName: testUser.fullname,
+                        title: 'Сломанная горка',
+                        description: 'На детской площадке сломана горка, дети не могут играть.',
+                        category: 'Ремонт',
+                        status: 'Решена',
+                        createdAt: '2025-03-10 14:15',
+                        updatedAt: '2025-03-12 09:00'
+                    }
+                ];
+                localStorage.setItem('tickets', JSON.stringify(tickets));
+                console.log('✅ Созданы тестовые заявки');
+            }
+
+            console.log('✅ Хранилище инициализировано');
+            console.log('👥 Всего пользователей:', JSON.parse(localStorage.getItem('users') || '[]').length);
+        }
+
+        // Инициализируем хранилище
+        initStorage();
+
+        // ========== ПРОВЕРКА АВТОРИЗАЦИИ ==========
+        function checkAuth() {
+            const currentUser = localStorage.getItem('currentUser');
+            
+            if (!currentUser) {
+                console.log('⛔ Пользователь не авторизован, редирект на login.html');
+                window.location.href = 'login.html';
+                return null;
+            }
+            
+            const user = JSON.parse(currentUser);
+            
+            // Проверяем роль администратора
+            if (user.role !== 'admin') {
+                console.log('⛔ У пользователя нет прав администратора, редирект в личный кабинет');
+                window.location.href = 'cabinet.html';
+                return null;
+            }
+            
+            console.log('✅ Авторизован администратор:', user.login);
+            return user;
+        }
+
+        const currentUser = checkAuth();
+        if (!currentUser) {
+            // Если не админ - прерываем выполнение скрипта
+            throw new Error('Доступ запрещен');
+        }
+
+        // ========== МОБИЛЬНОЕ МЕНЮ ==========
+        const burgerBtn = document.getElementById('burgerBtn');
+        const verticalMenu = document.getElementById('verticalMenu');
+        const overlay = document.getElementById('overlay');
+        const closeMenu = document.getElementById('closeMenu');
+
+        function openMenu() {
+            verticalMenu.classList.add('active');
+            overlay.classList.add('active');
+        }
+
+        function closeMenuFunc() {
+            verticalMenu.classList.remove('active');
+            overlay.classList.remove('active');
+        }
+
+        if (burgerBtn) burgerBtn.addEventListener('click', openMenu);
+        if (closeMenu) closeMenu.addEventListener('click', closeMenuFunc);
+        if (overlay) overlay.addEventListener('click', closeMenuFunc);
+
+        // ========== ТЕКУЩАЯ ДАТА ==========
+        function updateCurrentDate() {
+            const dateEl = document.getElementById('currentDate');
+            if (dateEl) {
+                const now = new Date();
+                const options = { day: 'numeric', month: 'long', year: 'numeric' };
+                dateEl.textContent = now.toLocaleDateString('ru-RU', options);
+            }
+        }
+        updateCurrentDate();
+
+        // ========== СИСТЕМА УВЕДОМЛЕНИЙ ==========
+        const notification = document.getElementById('notification');
+        const notificationTitle = document.getElementById('notificationTitle');
+        const notificationMessage = document.getElementById('notificationMessage');
+        const notificationIcon = document.getElementById('notificationIcon');
+
+        function showNotification(title, message, type = 'success') {
+            if (!notification) return;
+            
+            notificationTitle.textContent = title;
+            notificationMessage.textContent = message;
+            notification.className = 'notification ' + type;
+            
+            const icons = {
+                error: '❌',
+                success: '✅',
+                warning: '⚠️'
+            };
+            notificationIcon.textContent = icons[type] || '📋';
+            
+            notification.classList.add('active');
+            
+            setTimeout(() => {
+                notification.classList.remove('active');
+            }, 4000);
+        }
+
+        // ========== СТАТИСТИКА ==========
+        function updateStats() {
+            const tickets = JSON.parse(localStorage.getItem('tickets') || '[]');
+            const categories = JSON.parse(localStorage.getItem('categories') || '[]');
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            const totalTickets = tickets.length;
+            const newTickets = tickets.filter(t => t.status === 'Новая').length;
+            const resolvedTickets = tickets.filter(t => t.status === 'Решена').length;
+            const rejectedTickets = tickets.filter(t => t.status === 'Отклонена').length;
+            const regularUsers = users.filter(u => u.role !== 'admin').length;
+            
+            const totalEl = document.getElementById('totalTicketsStat');
+            const newEl = document.getElementById('newTicketsStat');
+            const resolvedEl = document.getElementById('resolvedTicketsStat');
+            const rejectedEl = document.getElementById('rejectedTicketsStat');
+            const categoriesEl = document.getElementById('categoriesStat');
+            const usersEl = document.getElementById('usersStat');
+            
+            if (totalEl) totalEl.textContent = totalTickets;
+            if (newEl) newEl.textContent = newTickets;
+            if (resolvedEl) resolvedEl.textContent = resolvedTickets;
+            if (rejectedEl) rejectedEl.textContent = rejectedTickets;
+            if (categoriesEl) categoriesEl.textContent = categories.length;
+            if (usersEl) usersEl.textContent = regularUsers;
+        }
+
+        // ========== УПРАВЛЕНИЕ ЗАЯВКАМИ ==========
+        function loadTickets() {
+            const tickets = JSON.parse(localStorage.getItem('tickets') || '[]');
+            const statusFilter = document.getElementById('statusFilter')?.value || 'all';
+            const categoryFilter = document.getElementById('categoryFilter')?.value || 'all';
+            
+            let filteredTickets = [...tickets];
+            
+            if (statusFilter !== 'all') {
+                filteredTickets = filteredTickets.filter(t => t.status === statusFilter);
+            }
+            
+            if (categoryFilter !== 'all') {
+                filteredTickets = filteredTickets.filter(t => t.category === categoryFilter);
+            }
+            
+            filteredTickets.sort((a, b) => {
+                if (a.status === 'Новая' && b.status !== 'Новая') return -1;
+                if (a.status !== 'Новая' && b.status === 'Новая') return 1;
+                return new Date(b.createdAt) - new Date(a.createdAt);
+            });
+            
+            const tbody = document.getElementById('ticketsTableBody');
+            if (!tbody) return;
+            
+            if (filteredTickets.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 3rem;">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">📭</div>
+                            <h4>Заявки не найдены</h4>
+                            <p style="color: #7F8C8D;">Попробуйте изменить параметры фильтрации</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            let html = '';
+            filteredTickets.forEach(ticket => {
+                let statusClass = '';
+                if (ticket.status === 'Новая') statusClass = 'status-new';
+                else if (ticket.status === 'Решена') statusClass = 'status-resolved';
+                else if (ticket.status === 'Отклонена') statusClass = 'status-rejected';
+                
+                html += `
+                    <tr>
+                        <td><strong>#${ticket.id}</strong></td>
+                        <td>${ticket.createdAt}</td>
+                        <td>${ticket.userName || 'Пользователь'}</td>
+                        <td>
+                            <strong>${ticket.title}</strong>
+                            <div style="font-size: 0.85rem; color: #7F8C8D; margin-top: 4px;">
+                                ${ticket.description.substring(0, 50)}${ticket.description.length > 50 ? '...' : ''}
+                            </div>
+                        </td>
+                        <td>${ticket.category}</td>
+                        <td>
+                            <span class="status-badge ${statusClass}">${ticket.status}</span>
+                        </td>
+                        <td>
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                ${ticket.status !== 'Решена' ? `
+                                    <button class="btn btn-success btn-small resolve-ticket" data-id="${ticket.id}">
+                                        ✅ Решена
+                                    </button>
+                                ` : ''}
+                                ${ticket.status !== 'Отклонена' ? `
+                                    <button class="btn btn-warning btn-small reject-ticket" data-id="${ticket.id}">
+                                        ❌ Отклонить
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            tbody.innerHTML = html;
+            
+            document.querySelectorAll('.resolve-ticket').forEach(btn => {
+                btn.addEventListener('click', () => changeTicketStatus(btn.dataset.id, 'Решена'));
+            });
+            
+            document.querySelectorAll('.reject-ticket').forEach(btn => {
+                btn.addEventListener('click', () => changeTicketStatus(btn.dataset.id, 'Отклонена'));
+            });
+        }
+
+        function changeTicketStatus(ticketId, newStatus) {
+            const tickets = JSON.parse(localStorage.getItem('tickets') || '[]');
+            const ticketIndex = tickets.findIndex(t => t.id == ticketId);
+            
+            if (ticketIndex !== -1) {
+                tickets[ticketIndex].status = newStatus;
+                const now = new Date();
+                tickets[ticketIndex].updatedAt = now.toISOString().split('T')[0] + ' ' + 
+                                                 now.toTimeString().split(' ')[0].slice(0,5);
+                localStorage.setItem('tickets', JSON.stringify(tickets));
+                
+                showNotification('Статус обновлен', `Заявка #${ticketId} переведена в статус "${newStatus}"`, 'success');
+                loadTickets();
+                updateStats();
+            }
+        }
+
+        // ========== УПРАВЛЕНИЕ КАТЕГОРИЯМИ ==========
+        function loadCategories() {
+            const categories = JSON.parse(localStorage.getItem('categories') || '[]');
+            const categoriesList = document.getElementById('categoriesList');
+            const categoryFilter = document.getElementById('categoryFilter');
+            
+            if (categoryFilter) {
+                let options = '<option value="all">Все категории</option>';
+                categories.forEach(cat => {
+                    options += `<option value="${cat.name}">${cat.name}</option>`;
+                });
+                categoryFilter.innerHTML = options;
+            }
+            
+            if (!categoriesList) return;
+            
+            if (categories.length === 0) {
+                categoriesList.innerHTML = `
+                    <div style="text-align: center; padding: 2rem;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">🏷️</div>
+                        <h4>Нет категорий</h4>
+                        <p style="color: #7F8C8D;">Добавьте первую категорию</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            categories.forEach(cat => {
+                html += `
+                    <div class="category-item">
+                        <span class="category-name">
+                            <span style="font-size: 1.5rem;">🏷️</span>
+                            ${cat.name}
+                        </span>
+                        <div class="category-actions">
+                            <button class="btn btn-outline btn-small delete-category" data-id="${cat.id}" data-name="${cat.name}">
+                                <span>🗑️</span>
+                                Удалить
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            categoriesList.innerHTML = html;
+            
+            document.querySelectorAll('.delete-category').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const categoryId = parseInt(this.dataset.id);
+                    const categoryName = this.dataset.name;
+                    openDeleteCategoryModal(categoryId, categoryName);
+                });
+            });
+        }
+
+        const deleteCategoryModal = document.getElementById('deleteCategoryModal');
+        let categoryToDelete = null;
+
+        function openDeleteCategoryModal(categoryId, categoryName) {
+            const tickets = JSON.parse(localStorage.getItem('tickets') || '[]');
+            const isUsed = tickets.some(t => t.category === categoryName);
+            
+            if (isUsed) {
+                showNotification('Невозможно удалить', 'Категория используется в заявках', 'error');
+                return;
+            }
+            
+            categoryToDelete = categoryId;
+            const deleteNameEl = document.getElementById('deleteCategoryName');
+            if (deleteNameEl) deleteNameEl.textContent = `«${categoryName}»`;
+            if (deleteCategoryModal) deleteCategoryModal.classList.add('active');
+        }
+
+        const cancelDeleteBtn = document.getElementById('cancelDeleteCategory');
+        if (cancelDeleteBtn) {
+            cancelDeleteBtn.addEventListener('click', function() {
+                if (deleteCategoryModal) deleteCategoryModal.classList.remove('active');
+                categoryToDelete = null;
+            });
+        }
+
+        const confirmDeleteBtn = document.getElementById('confirmDeleteCategory');
+        if (confirmDeleteBtn) {
+            confirmDeleteBtn.addEventListener('click', function() {
+                if (categoryToDelete) {
+                    let categories = JSON.parse(localStorage.getItem('categories') || '[]');
+                    categories = categories.filter(c => c.id !== categoryToDelete);
+                    localStorage.setItem('categories', JSON.stringify(categories));
+                    
+                    showNotification('Успешно', 'Категория удалена', 'success');
+                    loadCategories();
+                    updateStats();
+                }
+                
+                if (deleteCategoryModal) deleteCategoryModal.classList.remove('active');
+                categoryToDelete = null;
+            });
+        }
+
+        if (deleteCategoryModal) {
+            deleteCategoryModal.addEventListener('click', function(e) {
+                if (e.target === deleteCategoryModal) {
+                    deleteCategoryModal.classList.remove('active');
+                    categoryToDelete = null;
+                }
+            });
+        }
+
+        // ========== ДОБАВЛЕНИЕ КАТЕГОРИИ ==========
+        const addCategoryBtn = document.getElementById('addCategoryBtn');
+        if (addCategoryBtn) {
+            addCategoryBtn.addEventListener('click', function() {
+                const input = document.getElementById('newCategoryName');
+                if (!input) return;
+                
+                const categoryName = input.value.trim();
+                const errorEl = document.getElementById('categoryFormError');
+                
+                if (!categoryName) {
+                    if (errorEl) {
+                        errorEl.style.display = 'block';
+                        errorEl.textContent = 'Введите название категории';
+                    }
+                    return;
+                }
+                
+                const categories = JSON.parse(localStorage.getItem('categories') || '[]');
+                
+                if (categories.some(c => c.name.toLowerCase() === categoryName.toLowerCase())) {
+                    if (errorEl) {
+                        errorEl.style.display = 'block';
+                        errorEl.textContent = 'Такая категория уже существует';
+                    }
+                    return;
+                }
+                
+                const newCategory = {
+                    id: categories.length + 1,
+                    name: categoryName
+                };
+                
+                categories.push(newCategory);
+                localStorage.setItem('categories', JSON.stringify(categories));
+                
+                input.value = '';
+                if (errorEl) errorEl.style.display = 'none';
+                
+                showNotification('Успешно', 'Категория добавлена', 'success');
+                loadCategories();
+                updateStats();
+            });
+        }
+
+        // ========== ТАБЫ ==========
+        function initTabs() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tabName = this.dataset.tab;
+                    
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+                    
+                    this.classList.add('active');
+                    const tabPane = document.getElementById(tabName + 'Tab');
+                    if (tabPane) tabPane.classList.add('active');
+                });
+            });
+        }
+
+        // ========== ФИЛЬТРЫ ==========
+        function initFilters() {
+            const statusFilter = document.getElementById('statusFilter');
+            const categoryFilter = document.getElementById('categoryFilter');
+            const resetBtn = document.getElementById('resetFiltersBtn');
+            
+            if (statusFilter) statusFilter.addEventListener('change', loadTickets);
+            if (categoryFilter) categoryFilter.addEventListener('change', loadTickets);
+            
+            if (resetBtn) {
+                resetBtn.addEventListener('click', function() {
+                    if (statusFilter) statusFilter.value = 'all';
+                    if (categoryFilter) categoryFilter.value = 'all';
+                    loadTickets();
+                });
+            }
+        }
+
+        // ========== ВЫХОД ИЗ ПРОФИЛЯ ==========
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                localStorage.removeItem('currentUser');
+                showNotification('До свидания!', 'Вы вышли из системы', 'success');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1000);
+            });
+        }
+
+        // ========== ИНИЦИАЛИЗАЦИЯ СТРАНИЦЫ ==========
+        function initPage() {
+            // Отображаем имя администратора
+            const greetingEl = document.getElementById('userGreeting');
+            if (greetingEl && currentUser) {
+                greetingEl.textContent = `Здравствуйте, ${currentUser.fullname || currentUser.login}!`;
+            }
+            
+            updateStats();
+            loadCategories();
+            loadTickets();
+            initTabs();
+            initFilters();
+            
+            setInterval(() => {
+                loadTickets();
+                updateStats();
+            }, 30000);
+        }
+
+        // Запускаем страницу
+        initPage();
+    </script>
+
+    <!-- Шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+</body>
+</html>

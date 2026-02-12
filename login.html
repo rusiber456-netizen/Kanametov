@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>Вход — Детский сад «Радость»</title>
+    <style>
+        /* ========== ЕДИНЫЕ СТИЛИ ДЛЯ ВСЕГО САЙТА ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Open Sans', 'Segoe UI', Roboto, sans-serif;
+        }
+
+        :root {
+            --primary-blue: #6EC1E4;
+            --primary-yellow: #FFE5B4;
+            --primary-green: #C8E6C9;
+            --primary-orange: #FFB74D;
+            --text-dark: #37474F;
+            --text-light: #FFFFFF;
+            --bg-light: #F8F9FA;
+            --shadow: 0 4px 12px rgba(0,0,0,0.08);
+            --border-radius: 16px;
+            --btn-height: 48px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --error-color: #FF6B6B;
+            --success-color: #51CF66;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', 'Segoe UI', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+
+        h1 { font-size: 2rem; }
+        h2 { font-size: 1.75rem; }
+        h3 { font-size: 1.5rem; }
+        h4 { font-size: 1.25rem; }
+
+        p {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-blue);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary-orange);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: var(--btn-height);
+            padding: 0 24px;
+            border-radius: 40px;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            background-color: var(--primary-blue);
+            color: white;
+            box-shadow: 0 2px 8px rgba(110, 193, 228, 0.3);
+            letter-spacing: 0.3px;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-orange);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(255, 180, 77, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .btn-small {
+            height: 36px;
+            padding: 0 16px;
+            font-size: 0.9rem;
+        }
+
+        .header {
+            background: white;
+            box-shadow: var(--shadow);
+            padding: 0.8rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            height: 48px;
+            width: auto;
+            transition: var(--transition);
+        }
+
+        .logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .logo span {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .user-status {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+        }
+
+        .burger span {
+            width: 30px;
+            height: 3px;
+            background: var(--primary-blue);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .vertical-menu {
+            position: fixed;
+            top: 0;
+            left: -280px;
+            width: 260px;
+            height: 100vh;
+            background: white;
+            box-shadow: 2px 0 20px rgba(0,0,0,0.1);
+            padding: 2rem 1.5rem;
+            transition: left 0.3s ease;
+            z-index: 999;
+            overflow-y: auto;
+        }
+
+        .vertical-menu.active {
+            left: 0;
+        }
+
+        .close-menu {
+            font-size: 2rem;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        .vertical-menu ul {
+            list-style: none;
+            margin-top: 40px;
+        }
+
+        .vertical-menu li {
+            margin-bottom: 20px;
+        }
+
+        .vertical-menu a {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            display: block;
+            padding: 10px 16px;
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .vertical-menu a:hover,
+        .vertical-menu a.active {
+            background: var(--primary-yellow);
+            color: var(--text-dark);
+            padding-left: 24px;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 998;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        .footer {
+            background: #2C3E50;
+            color: white;
+            padding: 2.5rem 1.5rem 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer h4 {
+            color: white;
+            margin-bottom: 1.2rem;
+        }
+
+        .footer a {
+            color: #BDC3C7;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer a:hover {
+            color: var(--primary-yellow);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #BDC3C7;
+        }
+
+        .main {
+            flex: 1;
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 70vh;
+        }
+
+        .auth-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 480px;
+            animation: slideUp 0.5s ease;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-header h2 {
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-header p {
+            color: #7F8C8D;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .form-input {
+            width: 100%;
+            height: 52px;
+            padding: 0 16px;
+            border: 2px solid #E0E7E9;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: white;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 4px rgba(110, 193, 228, 0.1);
+        }
+
+        .form-input.error {
+            border-color: var(--error-color);
+            animation: shake 0.5s ease;
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .auth-footer {
+            margin-top: 2rem;
+            text-align: center;
+            border-top: 1px solid #E0E7E9;
+            padding-top: 1.5rem;
+        }
+
+        .auth-footer a {
+            font-weight: 600;
+        }
+
+        .demo-credentials {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: var(--bg-light);
+            border-radius: 12px;
+            font-size: 0.9rem;
+        }
+
+        .demo-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .demo-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateX(120%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            max-width: 360px;
+        }
+
+        .notification.active {
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            border-left: 4px solid var(--error-color);
+        }
+
+        .notification.success {
+            border-left: 4px solid var(--success-color);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 720px) {
+            .header {
+                padding: 0.8rem 1rem;
+            }
+            
+            .logo span {
+                font-size: 1.1rem;
+            }
+            
+            .burger {
+                display: flex;
+            }
+            
+            .user-status .btn {
+                display: none;
+            }
+            
+            .auth-card {
+                padding: 1.8rem;
+                margin: 0 1rem;
+            }
+            
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.5rem; }
+        }
+
+        @media (min-width: 1200px) {
+            .burger {
+                display: none !important;
+            }
+            
+            .close-menu {
+                display: none;
+            }
+            
+            .vertical-menu {
+                position: sticky;
+                top: 80px;
+                left: 0;
+                width: 260px;
+                height: fit-content;
+                margin-right: 2rem;
+                float: left;
+                box-shadow: none;
+                background: transparent;
+                padding: 0;
+            }
+            
+            .vertical-menu ul {
+                margin-top: 0;
+                background: white;
+                padding: 1.5rem;
+                border-radius: var(--border-radius);
+                box-shadow: var(--shadow);
+            }
+            
+            .overlay {
+                display: none !important;
+            }
+            
+            .main {
+                display: flex;
+                gap: 2rem;
+            }
+            
+            .content {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ======== ШАПКА ======== -->
+    <header class="header">
+        <div class="logo">
+            
+            <span>Детский сад «Радость»</span>
+        </div>
+        
+        <div class="user-status">
+            <a href="register.html" class="btn btn-outline btn-small">Регистрация</a>
+            <div class="burger" id="burgerBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======== ВЕРТИКАЛЬНОЕ МЕНЮ ======== -->
+    <div class="vertical-menu" id="verticalMenu">
+        <div class="close-menu" id="closeMenu">&times;</div>
+        <ul>
+            <li><a href="index.html">🏠 Главная</a></li>
+            <li><a href="about.html">👶 О нас</a></li>
+            <li><a href="contacts.html">📞 Контакты</a></li>
+            <li><a href="cabinet.html">👤 Личный кабинет</a></li>
+            <li><a href="admin.html">⚙️ Админ панель</a></li>
+        </ul>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ======== УВЕДОМЛЕНИЯ ======== -->
+    <div class="notification" id="notification">
+        <div class="notification-icon" id="notificationIcon">⚠️</div>
+        <div class="notification-content">
+            <div class="notification-title" id="notificationTitle">Ошибка</div>
+            <div class="notification-message" id="notificationMessage"></div>
+        </div>
+    </div>
+
+    <!-- ======== ОСНОВНОЙ КОНТЕНТ ======== -->
+    <div class="main">
+        <div class="vertical-menu-placeholder"></div>
+        <div class="content auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h2>🔐 Вход в личный кабинет</h2>
+                    <p>Введите логин и пароль для входа на портал</p>
+                </div>
+
+                <!-- Форма авторизации -->
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label" for="login">Логин</label>
+                        <input type="text" id="login" name="login" class="form-input" 
+                               placeholder="Введите логин" autocomplete="username">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="password">Пароль</label>
+                        <input type="password" id="password" name="password" class="form-input" 
+                               placeholder="Введите пароль" autocomplete="current-password">
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <button type="submit" class="btn btn-full">
+                            <span>➡️</span>
+                            Войти
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Демо-данные для входа -->
+                <div class="demo-credentials">
+                    <div style="font-weight: 700; margin-bottom: 0.8rem; color: var(--text-dark);">
+                        🎭 Демо-доступ:
+                    </div>
+                    <div class="demo-item">
+                        <span style="background: var(--primary-purple, #B39DDB); color: white; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem;">АДМИН</span>
+                        <span><strong>admin</strong> / admin</span>
+                    </div>
+                    <div class="demo-item">
+                        <span style="background: var(--primary-blue); color: white; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem;">ПОЛЬЗОВАТЕЛЬ</span>
+                        <span><strong>anna_ivanova</strong> / 123456</span>
+                    </div>
+                    <div class="demo-item" style="margin-top: 0.8rem; color: #7F8C8D; font-size: 0.85rem;">
+                        ℹ️ Или зарегистрируйте нового пользователя
+                    </div>
+                </div>
+
+                <div class="auth-footer">
+                    <p style="margin-bottom: 0.5rem;">Нет аккаунта?</p>
+                    <a href="register.html" style="font-size: 1.1rem;">📝 Зарегистрироваться</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======== ПОДВАЛ ======== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h4>Детский сад «Радость»</h4>
+                <p style="color: #BDC3C7;">Забота, развитие, счастливое детство с 2010 года.</p>
+            </div>
+            <div>
+                <h4>Навигация</h4>
+                <a href="index.html">Главная</a>
+                <a href="about.html">О нас</a>
+                <a href="contacts.html">Контакты</a>
+                <a href="cabinet.html">Личный кабинет</a>
+            </div>
+            <div>
+                <h4>Контакты</h4>
+                <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+                <a href="mailto:info@radost-kids.ru">info@radost-kids.ru</a>
+                <p style="color: #BDC3C7; margin-top: 0.5rem;">г. Москва, ул. Садовая, д. 15</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Детский сад «Радость». Все права защищены.
+        </div>
+    </footer>
+
+    <script>
+        // ========== ИСПРАВЛЕННАЯ ИНИЦИАЛИЗАЦИЯ ХРАНИЛИЩА ==========
+        // НИКОГДА НЕ ПЕРЕЗАПИСЫВАЕТ СУЩЕСТВУЮЩИХ ПОЛЬЗОВАТЕЛЕЙ
+        function initStorage() {
+            // ===== ПОЛЬЗОВАТЕЛИ =====
+            const usersJSON = localStorage.getItem('users');
+            
+            if (!usersJSON) {
+                // Если пользователей нет - создаем админа и тестового пользователя
+                const initialUsers = [
+                    {
+                        id: 1,
+                        fullname: 'Администратор Системы',
+                        login: 'admin',
+                        password: 'admin',
+                        email: 'admin@radost-kids.ru',
+                        role: 'admin',
+                        registeredAt: new Date().toISOString()
+                    },
+                    {
+                        id: 2,
+                        fullname: 'Иванова Анна Петровна',
+                        login: 'anna_ivanova',
+                        password: '123456',
+                        email: 'anna@example.ru',
+                        role: 'user',
+                        registeredAt: new Date().toISOString()
+                    }
+                ];
+                localStorage.setItem('users', JSON.stringify(initialUsers));
+                console.log('✅ Созданы начальные пользователи: admin и anna_ivanova');
+            } else {
+                // Если пользователи есть - проверяем наличие админа и тестового пользователя
+                const users = JSON.parse(usersJSON);
+                let needUpdate = false;
+                
+                // Проверяем наличие админа
+                const adminExists = users.some(user => user.role === 'admin');
+                if (!adminExists) {
+                    const newAdmin = {
+                        id: users.length + 1,
+                        fullname: 'Администратор Системы',
+                        login: 'admin',
+                        password: 'admin',
+                        email: 'admin@radost-kids.ru',
+                        role: 'admin',
+                        registeredAt: new Date().toISOString()
+                    };
+                    users.push(newAdmin);
+                    needUpdate = true;
+                    console.log('✅ Добавлен администратор');
+                }
+                
+                // Проверяем наличие тестового пользователя
+                const testUserExists = users.some(user => user.login === 'anna_ivanova');
+                if (!testUserExists) {
+                    const testUser = {
+                        id: users.length + 1,
+                        fullname: 'Иванова Анна Петровна',
+                        login: 'anna_ivanova',
+                        password: '123456',
+                        email: 'anna@example.ru',
+                        role: 'user',
+                        registeredAt: new Date().toISOString()
+                    };
+                    users.push(testUser);
+                    needUpdate = true;
+                    console.log('✅ Добавлен тестовый пользователь');
+                }
+                
+                if (needUpdate) {
+                    localStorage.setItem('users', JSON.stringify(users));
+                }
+            }
+
+            // ===== КАТЕГОРИИ =====
+            if (!localStorage.getItem('categories')) {
+                const categories = [
+                    { id: 1, name: 'Питание' },
+                    { id: 2, name: 'Безопасность' },
+                    { id: 3, name: 'Здоровье' },
+                    { id: 4, name: 'Воспитание' },
+                    { id: 5, name: 'Обучение' },
+                    { id: 6, name: 'Ремонт' },
+                    { id: 7, name: 'Другое' }
+                ];
+                localStorage.setItem('categories', JSON.stringify(categories));
+                console.log('✅ Созданы категории');
+            }
+
+            // ===== ЗАЯВКИ =====
+            if (!localStorage.getItem('tickets')) {
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                const testUser = users.find(u => u.login === 'anna_ivanova') || users.find(u => u.role === 'user') || {
+                    id: 2,
+                    fullname: 'Иванова Анна Петровна',
+                    login: 'anna_ivanova'
+                };
+
+                const tickets = [
+                    {
+                        id: 1,
+                        userId: testUser.id,
+                        userName: testUser.fullname,
+                        title: 'Ребенок плохо ест в саду',
+                        description: 'Мой сын отказывается есть кашу по утрам. Прошу обратить внимание.',
+                        category: 'Питание',
+                        status: 'Новая',
+                        createdAt: '2025-03-15 10:30',
+                        updatedAt: '2025-03-15 10:30'
+                    },
+                    {
+                        id: 2,
+                        userId: testUser.id,
+                        userName: testUser.fullname,
+                        title: 'Сломанная горка',
+                        description: 'На детской площадке сломана горка, дети не могут играть.',
+                        category: 'Ремонт',
+                        status: 'Решена',
+                        createdAt: '2025-03-10 14:15',
+                        updatedAt: '2025-03-12 09:00'
+                    }
+                ];
+                localStorage.setItem('tickets', JSON.stringify(tickets));
+                console.log('✅ Созданы тестовые заявки');
+            }
+
+            // ===== СЧЕТЧИК ПОСЕТИТЕЛЕЙ =====
+            if (!localStorage.getItem('visitors')) {
+                localStorage.setItem('visitors', '1247');
+            }
+
+            console.log('✅ Хранилище инициализировано');
+            console.log('👥 Всего пользователей:', JSON.parse(localStorage.getItem('users') || '[]').length);
+        }
+
+        // Инициализируем хранилище
+        initStorage();
+
+        // ========== МОБИЛЬНОЕ МЕНЮ ==========
+        const burgerBtn = document.getElementById('burgerBtn');
+        const verticalMenu = document.getElementById('verticalMenu');
+        const overlay = document.getElementById('overlay');
+        const closeMenu = document.getElementById('closeMenu');
+
+        function openMenu() {
+            verticalMenu.classList.add('active');
+            overlay.classList.add('active');
+        }
+
+        function closeMenuFunc() {
+            verticalMenu.classList.remove('active');
+            overlay.classList.remove('active');
+        }
+
+        if (burgerBtn) burgerBtn.addEventListener('click', openMenu);
+        if (closeMenu) closeMenu.addEventListener('click', closeMenuFunc);
+        if (overlay) overlay.addEventListener('click', closeMenuFunc);
+
+        // ========== СИСТЕМА УВЕДОМЛЕНИЙ ==========
+        const notification = document.getElementById('notification');
+        const notificationTitle = document.getElementById('notificationTitle');
+        const notificationMessage = document.getElementById('notificationMessage');
+        const notificationIcon = document.getElementById('notificationIcon');
+
+        function showNotification(title, message, type = 'error') {
+            if (!notification) return;
+            
+            notificationTitle.textContent = title;
+            notificationMessage.textContent = message;
+            notification.className = 'notification ' + type;
+            
+            const icons = {
+                error: '❌',
+                success: '✅',
+                warning: '⚠️'
+            };
+            notificationIcon.textContent = icons[type] || '⚠️';
+            
+            notification.classList.add('active');
+            
+            setTimeout(() => {
+                notification.classList.remove('active');
+            }, 4000);
+        }
+
+        // ========== ВАЛИДАЦИЯ И АВТОРИЗАЦИЯ ==========
+        const loginForm = document.getElementById('loginForm');
+        const loginInput = document.getElementById('login');
+        const passwordInput = document.getElementById('password');
+
+        // Удаляем ошибки при вводе
+        if (loginInput) {
+            loginInput.addEventListener('input', function() {
+                this.classList.remove('error');
+                const nextError = this.parentNode?.querySelector('.error-message');
+                if (nextError) nextError.remove();
+            });
+        }
+
+        if (passwordInput) {
+            passwordInput.addEventListener('input', function() {
+                this.classList.remove('error');
+                const nextError = this.parentNode?.querySelector('.error-message');
+                if (nextError) nextError.remove();
+            });
+        }
+
+        // Обработка отправки формы
+        if (loginForm) {
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const login = loginInput?.value.trim() || '';
+                const password = passwordInput?.value.trim() || '';
+                
+                // Сброс ошибок
+                if (loginInput) loginInput.classList.remove('error');
+                if (passwordInput) passwordInput.classList.remove('error');
+                
+                // Удаляем старые сообщения об ошибках
+                document.querySelectorAll('.error-message').forEach(el => el.remove());
+                
+                let hasError = false;
+                
+                // Проверка заполнения полей
+                if (!login) {
+                    if (loginInput) {
+                        loginInput.classList.add('error');
+                        const errorDiv = document.createElement('div');
+                        errorDiv.className = 'error-message';
+                        errorDiv.innerHTML = '<span>⚠️</span> Введите логин';
+                        loginInput.parentNode?.appendChild(errorDiv);
+                    }
+                    hasError = true;
+                }
+                
+                if (!password) {
+                    if (passwordInput) {
+                        passwordInput.classList.add('error');
+                        const errorDiv = document.createElement('div');
+                        errorDiv.className = 'error-message';
+                        errorDiv.innerHTML = '<span>⚠️</span> Введите пароль';
+                        passwordInput.parentNode?.appendChild(errorDiv);
+                    }
+                    hasError = true;
+                }
+                
+                if (hasError) return;
+                
+                // ПОЛУЧАЕМ ПОЛЬЗОВАТЕЛЕЙ ИЗ STORAGE
+                const users = JSON.parse(localStorage.getItem('users')) || [];
+                
+                // Ищем пользователя с таким логином и паролем
+                const user = users.find(u => u.login === login && u.password === password);
+                
+                if (user) {
+                    // Успешная авторизация
+                    showNotification('Успешно!', 'Вы успешно вошли в систему', 'success');
+                    
+                    // Сохраняем текущего пользователя
+                    localStorage.setItem('currentUser', JSON.stringify({
+                        id: user.id,
+                        login: user.login,
+                        fullname: user.fullname,
+                        email: user.email,
+                        role: user.role || 'user'
+                    }));
+                    
+                    // Перенаправляем в зависимости от роли
+                    setTimeout(() => {
+                        if (user.role === 'admin') {
+                            window.location.href = 'admin.html';
+                        } else {
+                            window.location.href = 'cabinet.html';
+                        }
+                    }, 1000);
+                } else {
+                    // Неправильная пара логин-пароль
+                    showNotification('Ошибка входа', 'Неверный логин или пароль', 'error');
+                    
+                    // Подсвечиваем поля
+                    if (loginInput) loginInput.classList.add('error');
+                    if (passwordInput) passwordInput.classList.add('error');
+                    
+                    // Добавляем сообщение об ошибке под форму
+                    const globalError = document.createElement('div');
+                    globalError.className = 'error-message';
+                    globalError.style.marginTop = '1rem';
+                    globalError.style.justifyContent = 'center';
+                    globalError.style.padding = '0.5rem';
+                    globalError.style.background = 'rgba(255, 107, 107, 0.1)';
+                    globalError.style.borderRadius = '8px';
+                    globalError.innerHTML = '<span>❌</span> Неправильный логин или пароль';
+                    loginForm.appendChild(globalError);
+                    
+                    setTimeout(() => {
+                        globalError.remove();
+                    }, 4000);
+                }
+            });
+        }
+
+        // ========== ПРОВЕРКА АВТОРИЗАЦИИ (РЕДИРЕКТ ЕСЛИ УЖЕ ЗАЛОГИНЕН) ==========
+        function checkAuthRedirect() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                console.log('👤 Пользователь уже авторизован, редирект');
+                if (user.role === 'admin') {
+                    window.location.href = 'admin.html';
+                } else {
+                    window.location.href = 'cabinet.html';
+                }
+            }
+        }
+
+        // Запускаем проверку при загрузке страницы
+        checkAuthRedirect();
+
+        // ========== ДОБАВЛЯЕМ ТЕСТОВЫЕ ДАННЫЕ ДЛЯ БЫСТРОГО ВХОДА ==========
+        // Заполняем поля для демо (только для разработки)
+        window.addEventListener('load', function() {
+            // Не заполняем автоматически, но показываем подсказку
+            console.log('🎭 Демо-доступ: admin/admin или anna_ivanova/123456');
+        });
+
+        // ========== ИНИЦИАЛИЗАЦИЯ СТРАНИЦЫ ==========
+        function initPage() {
+            // Обновляем копирайт
+            const copyrightEl = document.querySelector('.copyright');
+            if (copyrightEl) {
+                const year = new Date().getFullYear();
+                copyrightEl.innerHTML = `&copy; ${year} Детский сад «Радость». Все права защищены.`;
+            }
+        }
+
+        initPage();
+    </script>
+
+    <!-- Шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+</body>
+</html>
